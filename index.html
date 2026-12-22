@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShelfCheck • Y Adarsh Reddy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#183630;font:15px/1.5 system-ui}main{max-width:1110px;margin:auto;padding:24px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #cbd4cc;padding-bottom:18px}b.logo{font-size:23px;letter-spacing:-1px}small,summary,label{font:600 12px monospace;letter-spacing:.4px}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-2px;line-height:1.1;margin:32px 0 10px}p{margin:8px 0 18px}button,select{font:inherit;background:white;color:inherit;border:1px solid #ced6ce;padding:9px 14px;border-radius:8px;cursor:pointer}button:hover,button.active{background:#d6f99d}button.primary,#stats{background:#123e36;color:white}#stats{display:grid;grid-template-columns:repeat(4,1fr);border-radius:16px;padding:22px;gap:18px;margin:24px 0}strong{display:block;color:#c7fc89;font-size:34px}article,details{padding:19px;border-radius:12px;border:1px solid #dae0d7;background:white;margin:12px 0}summary{cursor:pointer}h3{margin:6px 0}mark{background:#ffebce;padding:4px 9px;border-radius:5px;font:600 12px monospace}blockquote{margin:12px 0;border-left:3px solid #7dafa1;padding:8px 14px;background:#f5f9f6}textarea{width:100%;height:300px;font:13px monospace}footer{margin:24px 0;color:#53685e}#error{color:#ae3717}article{overflow-wrap:anywhere}@media(max-width:650px){#stats{grid-template-columns:1fr 1fr}main{padding:14px}}
+
+#sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-bottom:28px}
+#sources section{background:white;border:1px solid #dae0d7;border-radius:14px;padding:18px;overflow-wrap:anywhere}
+#sources div{margin-top:10px;font-size:13px}
+progress{display:block;width:100%;height:12px;accent-color:#087a65}
+#sources div:last-child progress{accent-color:#b26928}
+article button{margin:6px 6px 0 0}
+input{max-width:100%}
+@media print{button,details,select{display:none}article{break-inside:avoid}#stats,strong{color:black}}
+</style>
+<main><header><b class="logo">▥ ShelfCheck</b><small>Y ADARSH REDDY / IIT HYDERABAD</small><button id="exportBtn" class="primary">Export review ↓</button></header>
+<h1>Did your product make the list?</h1>
+<p>Compare shopping answers with verified product facts. Review the evidence before assigning a fix.</p>
+<details id="editor"><summary>IMPORT DATA / RESUME REVIEW / EDIT SAMPLE</summary>
+<p>Replace the sample JSON with your own records. Use one product and one tracked rival. Each row contains a unique ID, surface, buyer question, required attribute, required value and answer. Use exact normalized values, including units. Omit unknown facts. Changes reset decisions.</p>
+<p><label>Load audit or exported review <input id="file" type="file" accept=".json"></label></p><textarea id="data" aria-label="Audit JSON" spellcheck="false"></textarea><p id="error" role="alert"></p><button class="primary" id="run">Run audit</button> <button id="reset">Restore example</button></details>
+<div id="stats"></div>
+<div id="sources"></div><nav><b id="caption"></b><select id="filter" aria-label="Filter cases"><option>All cases</option><option>Pending</option><option>Approved</option><option>Dismissed</option><option>Mentions</option></select></nav>
+<section id="queue"></section>
+<details><summary>METHOD & EVALUATION</summary><p>Each record is a single captured response. Whole product names count once per answer, ignoring case. A mention may be negative. Rival-only means the rival appears and the target does not. Neither count measures recommendation quality.</p>
+<p>Even a mentioned product is flagged when the requested fact is missing or different. Review missing facts first, then differing values, then rival-only misses and other omissions. The order reflects ease of checking evidence. Exact text comparison cannot infer ranges or unit conversions. One attribute per question is supplied by the analyst. Omissions do not establish cause.</p>
+<p>To evaluate a change, repeat the same questions on the same surfaces with the same settings across multiple runs. Compare mention rates before and after against unchanged products. Manually label positive recommendations and false matches separately. Track approved actions per reviewed case. No external requests or automatic publishing. Export before closing.</p></details>
+<footer>Independent portfolio prototype · Local processing · <span id="checks"></span></footer></main>
+<script src="audit.js"></script><script src="app.js"></script></html>
